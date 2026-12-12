@@ -60,6 +60,18 @@ public class IntentParser {
         if (normalizedQuery == null || normalizedQuery.isBlank()) {
             return Optional.empty();
         }
+        // Fast O(L) guard: skip regex entirely when query has no digits
+        boolean hasDigit = false;
+        for (int i = 0; i < normalizedQuery.length(); i++) {
+            char ch = normalizedQuery.charAt(i);
+            if (ch >= '0' && ch <= '9') {
+                hasDigit = true;
+                break;
+            }
+        }
+        if (!hasDigit) {
+            return Optional.empty();
+        }
         String trimmed = normalizedQuery.trim();
         Matcher matcher = BUDGET_PATTERN.matcher(trimmed);
         if (!matcher.matches()) {

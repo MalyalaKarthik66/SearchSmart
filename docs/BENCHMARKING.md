@@ -38,9 +38,9 @@
 
 | Scenario | Samples | Avg Latency | Median Latency | P95 Latency | Throughput | Explanation |
 |---|---:|---:|---:|---:|---:|---|
-| `LINEAR_END_TO_END` | 96 | 1.47 ms | 1.35 ms | 2.12 ms | 680.7 ops/s | Pure linear scan + DTO mapping (no ranking, cache, graph, typo, or profiles) |
-| `SMART_CACHE_MISS` | 96 | 26.59 ms | 23.07 ms | 64.39 ms | 37.6 ops/s | Cold miss running full intelligence stack (Trie + ranking + graph + profiles + intent + conditional typo fallback on miss queries) |
-| `SMART_CACHE_HIT` | 96 | 76.0 µs | **31.5 µs** | 237.2 µs | **13,151.1 ops/s** | User/profileVersion-isolated LRU cache hit serving ranked Top-K response |
+| `LINEAR_END_TO_END` | 96 | 118.9 µs | 117.3 µs | 131.8 µs | 8,408.4 ops/s | Pure linear scan + DTO mapping (no ranking, cache, graph, typo, or profiles) |
+| `SMART_CACHE_MISS` | 96 | 437.3 µs | 392.6 µs | 931.4 µs | 2,286.6 ops/s | Cold miss running full intelligence stack (Trie + O(1) graph affinity/lookup + Top-K ranking + bucketed typo fallback on miss queries) |
+| `SMART_CACHE_HIT` | 96 | 9.0 µs | **3.7 µs** | 19.7 µs | **111,162.6 ops/s** | User/profileVersion-isolated LRU cache hit serving ranked Top-K response |
 
 **Engineering Honesty Note:** On a cold cache miss, Smart search performs substantially more per-candidate work (product deduplication, graph lookups, user-profile scoring, and Edit-Distance typo fallback on zero-hit prefixes) than a bare linear scan. Separating retrieval-only (`22.2 µs` vs `277.1 µs`), cold smart miss (`23.07 ms`), and warm smart cache hit (`31.5 µs`) gives an honest picture of both DSA retrieval speedup and system-level intelligence overhead.
 
