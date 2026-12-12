@@ -19,3 +19,12 @@ All notable changes across sequential team PRs are recorded here.
 - **Files Changed:** `backend/src/main/java/com/searchsmart/service/intelligence/**`, `backend/src/test/java/com/searchsmart/service/intelligence/**`, `docs/INTELLIGENCE.md`, `docs/changelogs/RAHUL_CHANGELOG.md`, `docs/CHANGELOG.md`.
 - **Tests:** Verified via `mvn test` (all 8 intelligence suites + 6 foundation suites).
 - **Known Limitations:** Synthetic baseline activity and demo personas are seeded deterministically for demonstration; frontend UI and benchmark visualizations are delivered in Member 3's PR.
+
+---
+
+## Member 3 — Vinay Kumar (`feature/vinay-ui-benchmark-integration`)
+- **Date:** 2026-12-12
+- **Summary:** Implemented the complete React + TypeScript + Vite frontend (browser-style Naive/Optimised tabs, default 2/3-1/3 split layout, full-screen toggle with prior-layout restore, Change Layout side-by-side comparison mode with one shared search bar and per-engine metrics strips, inline ghost completion, configurable debounce, stale-response cancellation, keyboard controls, and live 1s-polling metrics & benchmark dashboard), fair 1k–100k JVM retrieval/end-to-end/relevance benchmark suite (`BenchmarkRunner`, `BenchmarkController`), raw results under `results/`, dev/smoke scripts, frontend Vitest suite, and final project documentation.
+- **Files Changed:** `backend/src/main/java/com/searchsmart/benchmark/**`, `backend/src/test/java/com/searchsmart/benchmark/BenchmarkRunnerTest.java`, `frontend/**`, `data/relevance-ground-truth.json`, `results/**`, `scripts/**`, `README.md`, `docs/{BENCHMARKING.md,TEAM_WORKFLOW.md,TEST_REPORT.md,CHANGELOG.md,changelogs/VINAY_CHANGELOG.md}`.
+- **Tests:** Backend `19/19` PASS (`mvn clean test`), Frontend `6/6` PASS (`npm test`), TypeScript production build PASS (`npm run build`), plus live full-stack smoke test (`scripts/smoke-test.ps1`).
+- **Known Limitations:** Dashboard uses 1-second HTTP polling (SSE/WebSocket is a future enhancement); relevance ground truth is a small 8-query synthetic evaluation set.
