@@ -50,14 +50,16 @@ public class JvmWarmupRunner {
     @EventListener(ApplicationReadyEvent.class)
     public void warmUpBothEnginesEqually() {
         long start = System.nanoTime();
+        String[] warmupUsers = {"anonymous", "demo-laptop-pro", "demo-audio-lover"};
         for (int round = 0; round < 60; round++) {
+            String user = warmupUsers[round % warmupUsers.length];
             String session = "warmup-sess-" + (round % 4);
             lruSearchCache.clear();
             for (String q : WARMUP_QUERIES) {
-                linearSearchEngine.search(new SearchRequest(q, 6, "anonymous", null, false));
-                smartSearchEngine.search(new SearchRequest(q, 6, "anonymous", session, true));
+                linearSearchEngine.search(new SearchRequest(q, 6, user, null, false));
+                smartSearchEngine.search(new SearchRequest(q, 6, user, session, true));
                 // Exercise cache-hit branch on second call too
-                smartSearchEngine.search(new SearchRequest(q, 6, "anonymous", session, true));
+                smartSearchEngine.search(new SearchRequest(q, 6, user, session, true));
             }
         }
         // Reset cache and live metrics so user sees 100% genuine empty-cache traffic
