@@ -386,9 +386,10 @@ public final class SyntheticCatalogGenerator {
             }
         }
 
-        // 2. Add curated showcase phrases mapped accurately to their true categories
-        for (String phrase : CURATED_SHOWCASE_PHRASES) {
-            int matchedPid = findBestProductIdForPhrase(productsByCat, products, phrase);
+        // 2. Add curated showcase phrases mapped to distinct relevant products in their true categories
+        for (int idx = 0; idx < CURATED_SHOWCASE_PHRASES.length; idx++) {
+            String phrase = CURATED_SHOWCASE_PHRASES[idx];
+            int matchedPid = findBestProductIdForPhrase(productsByCat, products, phrase, idx);
             addTerm(uniqueTermsByNormalized, rawTermCounter, nextTermId, phrase, matchedPid, TermType.PHRASE);
         }
 
@@ -543,7 +544,8 @@ public final class SyntheticCatalogGenerator {
     private static int findBestProductIdForPhrase(
             Map<String, List<Product>> productsByCat,
             List<Product> allProducts,
-            String phrase
+            String phrase,
+            int slotIndex
     ) {
         String norm = TextNormalizer.normalize(phrase);
         String targetCategory = null;
@@ -559,10 +561,10 @@ public final class SyntheticCatalogGenerator {
         if (targetCategory != null) {
             List<Product> list = productsByCat.get(targetCategory);
             if (list != null && !list.isEmpty()) {
-                return list.get(0).id();
+                return list.get(slotIndex % list.size()).id();
             }
         }
-        return allProducts.get(0).id();
+        return allProducts.get(slotIndex % allProducts.size()).id();
     }
 
     private static String capitalizeWords(String input) {

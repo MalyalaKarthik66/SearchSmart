@@ -170,7 +170,7 @@ public class BenchmarkRunner {
 
     public FullBenchmarkReport getOrComputeDefaultReport() {
         if (latestReport == null) {
-            latestReport = runFullSuite(new int[]{1000, 5000, 10000, 25000, 50000}, 2, 5);
+            latestReport = runFullSuite(new int[]{1000, 5000, 10000, 25000, 50000}, 5, 12);
         }
         return latestReport;
     }

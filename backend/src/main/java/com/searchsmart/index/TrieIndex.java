@@ -203,12 +203,24 @@ public final class TrieIndex {
             return;
         }
 
-        // Prioritize shorter, higher-signal terms and preserve product diversity for personalised ranking
+        // Prioritize curated phrases & aliases alongside shorter high-signal terms, preserving product diversity
         if (termById != null) {
-            pool.sort(Comparator.comparingInt((Integer id) -> {
-                SearchTerm t = termById.get(id);
-                return t == null ? 999 : t.normalizedText().length();
-            }).thenComparingInt(id -> id));
+            pool.sort(Comparator
+                    .comparingInt((Integer id) -> {
+                        SearchTerm t = termById.get(id);
+                        if (t == null) return 9;
+                        return switch (t.type()) {
+                            case PHRASE -> 0;
+                            case ALIAS -> 1;
+                            case BRAND, CATEGORY -> 2;
+                            case PRODUCT -> 3;
+                        };
+                    })
+                    .thenComparingInt(id -> {
+                        SearchTerm t = termById.get(id);
+                        return t == null ? 999 : t.normalizedText().length();
+                    })
+                    .thenComparingInt(id -> id));
         } else {
             Collections.sort(pool);
         }

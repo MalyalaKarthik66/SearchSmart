@@ -1,14 +1,14 @@
 {
   "methodologyNote" : "Evaluated against a small manually labelled synthetic ground-truth test set (8 queries) across seeded user personas. Relevance quality is strictly separated from latency benchmarks.",
   "labelledQueryCount" : 8,
-  "linearAvgPrecisionAt5" : 0.6,
+  "linearAvgPrecisionAt5" : 0.525,
   "linearAvgRecallAt5" : 0.573,
   "linearAvgMrr" : 0.688,
-  "linearAvgNdcgAt5" : 0.714,
-  "smartAvgPrecisionAt5" : 0.5,
-  "smartAvgRecallAt5" : 0.625,
+  "linearAvgNdcgAt5" : 0.658,
+  "smartAvgPrecisionAt5" : 0.625,
+  "smartAvgRecallAt5" : 0.844,
   "smartAvgMrr" : 1.0,
-  "smartAvgNdcgAt5" : 0.713,
+  "smartAvgNdcgAt5" : 0.855,
   "perQuery" : [ {
     "query" : "wireless h",
     "userId" : "demo-audio-lover",
@@ -17,22 +17,22 @@
     "linearRecallAt5" : 1.0,
     "linearMrr" : 0.5,
     "linearNdcgAt5" : 0.914,
-    "smartPrecisionAt5" : 0.4,
-    "smartRecallAt5" : 0.667,
+    "smartPrecisionAt5" : 0.6,
+    "smartRecallAt5" : 1.0,
     "smartMrr" : 1.0,
-    "smartNdcgAt5" : 0.765
+    "smartNdcgAt5" : 0.967
   }, {
     "query" : "best laptop",
     "userId" : "demo-laptop-pro",
     "relevantTargets" : [ "apple", "asus", "best laptop for coding", "best laptop under 80k" ],
-    "linearPrecisionAt5" : 1.0,
+    "linearPrecisionAt5" : 0.4,
     "linearRecallAt5" : 0.75,
     "linearMrr" : 1.0,
-    "linearNdcgAt5" : 1.0,
-    "smartPrecisionAt5" : 0.2,
-    "smartRecallAt5" : 0.5,
+    "linearNdcgAt5" : 0.559,
+    "smartPrecisionAt5" : 0.4,
+    "smartRecallAt5" : 0.75,
     "smartMrr" : 1.0,
-    "smartNdcgAt5" : 0.39
+    "smartNdcgAt5" : 0.637
   }, {
     "query" : "sony",
     "userId" : "demo-audio-lover",
@@ -42,7 +42,7 @@
     "linearMrr" : 1.0,
     "linearNdcgAt5" : 1.0,
     "smartPrecisionAt5" : 1.0,
-    "smartRecallAt5" : 0.667,
+    "smartRecallAt5" : 1.0,
     "smartMrr" : 1.0,
     "smartNdcgAt5" : 1.0
   }, {
@@ -65,8 +65,8 @@
     "linearRecallAt5" : 0.333,
     "linearMrr" : 0.5,
     "linearNdcgAt5" : 0.498,
-    "smartPrecisionAt5" : 0.8,
-    "smartRecallAt5" : 0.333,
+    "smartPrecisionAt5" : 1.0,
+    "smartRecallAt5" : 0.667,
     "smartMrr" : 1.0,
     "smartNdcgAt5" : 1.0
   }, {
@@ -89,10 +89,10 @@
     "linearRecallAt5" : 0.0,
     "linearMrr" : 0.0,
     "linearNdcgAt5" : 0.0,
-    "smartPrecisionAt5" : 0.2,
+    "smartPrecisionAt5" : 0.4,
     "smartRecallAt5" : 1.0,
     "smartMrr" : 1.0,
-    "smartNdcgAt5" : 0.469
+    "smartNdcgAt5" : 0.765
   }, {
     "query" : "best laptop under 8",
     "userId" : "demo-laptop-pro",
@@ -101,9 +101,9 @@
     "linearRecallAt5" : 1.0,
     "linearMrr" : 1.0,
     "linearNdcgAt5" : 1.0,
-    "smartPrecisionAt5" : 0.2,
-    "smartRecallAt5" : 0.5,
+    "smartPrecisionAt5" : 0.4,
+    "smartRecallAt5" : 1.0,
     "smartMrr" : 1.0,
-    "smartNdcgAt5" : 0.613
+    "smartNdcgAt5" : 1.0
   } ]
 }

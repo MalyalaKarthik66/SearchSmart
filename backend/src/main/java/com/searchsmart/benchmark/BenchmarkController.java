@@ -32,7 +32,7 @@ public class BenchmarkController {
         int[] sizes = include100k
                 ? new int[]{1000, 5000, 10000, 25000, 50000, 100000}
                 : new int[]{1000, 5000, 10000, 25000, 50000};
-        return benchmarkRunner.runFullSuite(sizes, 2, 5);
+        return benchmarkRunner.runFullSuite(sizes, 5, 12);
     }
 
     @GetMapping("/relevance")
