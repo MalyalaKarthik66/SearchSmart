@@ -6,7 +6,7 @@
   "linearAvgMrr" : 0.75,
   "linearAvgNdcgAt5" : 0.724,
   "smartAvgPrecisionAt5" : 0.475,
-  "smartAvgRecallAt5" : 0.708,
+  "smartAvgRecallAt5" : 0.667,
   "smartAvgMrr" : 1.0,
   "smartAvgNdcgAt5" : 0.676,
   "perQuery" : [ {
@@ -66,7 +66,7 @@
     "linearMrr" : 0.5,
     "linearNdcgAt5" : 0.498,
     "smartPrecisionAt5" : 0.8,
-    "smartRecallAt5" : 0.667,
+    "smartRecallAt5" : 0.333,
     "smartMrr" : 1.0,
     "smartNdcgAt5" : 1.0
   }, {
