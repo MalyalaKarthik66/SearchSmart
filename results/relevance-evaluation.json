@@ -1,26 +1,26 @@
 {
   "methodologyNote" : "Evaluated against a small manually labelled synthetic ground-truth test set (8 queries) across seeded user personas. Relevance quality is strictly separated from latency benchmarks.",
   "labelledQueryCount" : 8,
-  "linearAvgPrecisionAt5" : 0.575,
+  "linearAvgPrecisionAt5" : 0.6,
   "linearAvgRecallAt5" : 0.573,
-  "linearAvgMrr" : 0.75,
-  "linearAvgNdcgAt5" : 0.724,
-  "smartAvgPrecisionAt5" : 0.475,
-  "smartAvgRecallAt5" : 0.667,
+  "linearAvgMrr" : 0.688,
+  "linearAvgNdcgAt5" : 0.714,
+  "smartAvgPrecisionAt5" : 0.5,
+  "smartAvgRecallAt5" : 0.625,
   "smartAvgMrr" : 1.0,
-  "smartAvgNdcgAt5" : 0.676,
+  "smartAvgNdcgAt5" : 0.713,
   "perQuery" : [ {
     "query" : "wireless h",
     "userId" : "demo-audio-lover",
     "relevantTargets" : [ "noise cancelling", "sony", "wireless headphones" ],
-    "linearPrecisionAt5" : 0.6,
+    "linearPrecisionAt5" : 0.8,
     "linearRecallAt5" : 1.0,
-    "linearMrr" : 1.0,
-    "linearNdcgAt5" : 1.0,
-    "smartPrecisionAt5" : 0.2,
+    "linearMrr" : 0.5,
+    "linearNdcgAt5" : 0.914,
+    "smartPrecisionAt5" : 0.4,
     "smartRecallAt5" : 0.667,
     "smartMrr" : 1.0,
-    "smartNdcgAt5" : 0.469
+    "smartNdcgAt5" : 0.765
   }, {
     "query" : "best laptop",
     "userId" : "demo-laptop-pro",
@@ -42,7 +42,7 @@
     "linearMrr" : 1.0,
     "linearNdcgAt5" : 1.0,
     "smartPrecisionAt5" : 1.0,
-    "smartRecallAt5" : 1.0,
+    "smartRecallAt5" : 0.667,
     "smartMrr" : 1.0,
     "smartNdcgAt5" : 1.0
   }, {

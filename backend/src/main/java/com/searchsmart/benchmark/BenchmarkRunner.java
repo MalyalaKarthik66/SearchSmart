@@ -238,12 +238,12 @@ public class BenchmarkRunner {
             }
         }
 
-        // Warmup JVM / JIT
+        // Warmup JVM / JIT (both Linear and bounded O(P + K) Compressed Radix Trie)
         long blackhole = 0;
         for (int r = 0; r < warmupRounds; r++) {
             for (String q : normalizedQueries) {
                 blackhole += linearScanIds(dict, q).size();
-                blackhole += trie.findExactPrefixCandidates(q).matchedTermIds().size();
+                blackhole += trie.findBoundedTopCandidates(q).matchedTermIds().size();
             }
         }
 
@@ -262,7 +262,7 @@ public class BenchmarkRunner {
                 blackhole += lRes.size();
 
                 long ts = System.nanoTime();
-                TrieIndex.PrefixRetrievalResult tRes = trie.findExactPrefixCandidates(q);
+                TrieIndex.PrefixRetrievalResult tRes = trie.findBoundedTopCandidates(q);
                 long te = System.nanoTime();
                 trieTimes[idx] = te - ts;
                 totalTrieNodes += tRes.trieNodesVisited();
