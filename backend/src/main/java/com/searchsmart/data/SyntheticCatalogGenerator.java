@@ -51,9 +51,9 @@ public final class SyntheticCatalogGenerator {
     private static final List<CategorySpec> CATEGORY_SPECS = List.of(
             new CategorySpec(
                     "Laptops",
-                    new String[]{"ASUS", "Dell", "HP", "Lenovo", "Apple", "Acer", "MSI", "Samsung", "LG", "Gigabyte", "Honor", "Infinix", "Avita", "Fujitsu", "Razer", "Alienware"},
-                    new String[]{"laptop", "laptops", "notebook", "ultrabook", "chromebook", "macbook", "thinkpad", "zenbook", "ideapad", "pavilion", "inspiron", "spectre", "legion", "victus", "predator", "vivobook", "probook", "elitebook", "workstation", "netbook"},
-                    new String[]{"gaming laptop", "student laptop", "coding laptop", "business laptop", "touchscreen laptop", "oled laptop", "slim laptop", "creator laptop", "macbook air", "macbook pro", "dell xps", "asus rog", "hp omen", "lenovo yoga", "acer swift", "msi stealth"},
+                    new String[]{"ASUS", "Dell", "HP", "Lenovo", "Apple", "Acer", "MSI", "Samsung", "LG", "Gigabyte", "Microsoft", "Honor", "Infinix", "Avita", "Fujitsu", "Razer", "Alienware"},
+                    new String[]{"laptop", "laptops", "notebook", "ultrabook", "chromebook", "macbook", "surface", "thinkpad", "zenbook", "ideapad", "pavilion", "inspiron", "spectre", "legion", "victus", "predator", "vivobook", "probook", "elitebook", "workstation", "netbook"},
+                    new String[]{"gaming laptop", "student laptop", "coding laptop", "business laptop", "touchscreen laptop", "oled laptop", "slim laptop", "creator laptop", "macbook air", "macbook pro", "microsoft surface", "dell xps", "asus rog", "hp omen", "lenovo yoga", "acer swift", "msi stealth"},
                     new String[]{"14", "15", "16", "Air", "Pro", "Ultra", "OLED", "Evo", "M3", "i5", "i7", "Ryzen", "16GB", "32GB", "512GB", "1TB", "RTX", "Slim"},
                     32000, 185000
             ),
@@ -195,10 +195,10 @@ public final class SyntheticCatalogGenerator {
             ),
             new CategorySpec(
                     "Groceries",
-                    new String[]{"Tata", "Aashirvaad", "Fortune", "Amul", "Nescafe", "Bru", "Dabur", "Saffola", "Kelloggs", "Quaker", "Britannia", "Sunfeast", "Maggi", "MTR", "Everest", "MDH", "Haldirams", "Cadbury", "Lindt", "Nutella", "SurfExcel", "Ariel", "Tide", "Vim", "Harpic", "Lizol", "OrganicIndia", "24Mantra", "Daawat", "IndiaGate"},
-                    new String[]{"rice", "basmati", "atta", "flour", "maida", "besan", "suji", "poha", "dal", "lentils", "pulses", "rajma", "chana", "oil", "ghee", "butter", "cheese", "paneer", "milk", "curd", "tea", "coffee", "sugar", "jaggery", "salt", "honey", "oats", "muesli", "cornflakes", "almonds", "cashews", "walnuts", "pistachios", "raisins", "dates", "peanuts", "chia", "flaxseeds", "biscuits", "cookies", "chocolate", "chocolates", "pasta", "noodles", "vermicelli", "ketchup", "sauce", "mayonnaise", "jam", "pickle", "spices", "turmeric", "pepper", "cardamom", "cinnamon", "detergent", "dishwash", "phenyl"},
-                    new String[]{"basmati rice", "brown rice", "wheat atta", "olive oil", "mustard oil", "sunflower oil", "coconut oil", "desi ghee", "cow ghee", "peanut butter", "almond butter", "green tea", "black tea", "masala chai", "instant coffee", "filter coffee", "roasted coffee", "raw honey", "rolled oats", "dry fruits", "mixed nuts", "dark chocolate", "soy sauce", "tomato ketchup", "garam masala", "laundry detergent", "fabric softener", "floor cleaner", "dishwash gel", "toilet cleaner"},
-                    new String[]{"Organic", "Pure", "Natural", "Whole", "Roasted", "Unsalted", "Classic", "Premium", "500g", "1kg", "2kg", "5kg", "1L"},
+                    new String[]{"Amul", "MotherDairy", "Nestle", "CountryDelight", "Nandini", "Aavin", "Tata", "Aashirvaad", "Fortune", "Nescafe", "Bru", "Dabur", "Saffola", "Kelloggs", "Quaker", "Britannia", "Sunfeast", "Maggi", "MTR", "Everest", "MDH", "Haldirams", "Cadbury", "Lindt", "Nutella", "OrganicIndia", "24Mantra", "Daawat", "IndiaGate"},
+                    new String[]{"milk", "butter", "cheese", "paneer", "curd", "ghee", "rice", "basmati", "atta", "flour", "besan", "poha", "dal", "lentils", "pulses", "rajma", "chana", "oil", "tea", "coffee", "sugar", "jaggery", "salt", "honey", "oats", "muesli", "cornflakes", "almonds", "cashews", "walnuts", "pistachios", "raisins", "dates", "peanuts", "chia", "flaxseeds", "biscuits", "cookies", "chocolate", "chocolates", "pasta", "noodles", "vermicelli", "ketchup", "sauce", "mayonnaise", "jam", "pickle", "spices", "turmeric", "pepper", "cardamom", "cinnamon"},
+                    new String[]{"milk amul", "milk motherdairy", "milk nestle", "milk countrydelight", "milk nandini", "milk aavin", "milk almond", "milk powder", "toned milk", "full cream milk", "basmati rice", "brown rice", "wheat atta", "olive oil", "mustard oil", "sunflower oil", "coconut oil", "desi ghee", "cow ghee", "peanut butter", "almond butter", "green tea", "black tea", "masala chai", "instant coffee", "filter coffee", "roasted coffee", "raw honey", "rolled oats", "dry fruits", "mixed nuts", "dark chocolate", "soy sauce", "tomato ketchup", "garam masala"},
+                    new String[]{"Organic", "Pure", "Natural", "Whole", "Toned", "FullCream", "Roasted", "Unsalted", "Classic", "Premium", "500ml", "1L", "500g", "1kg", "2kg"},
                     45, 3200
             ),
             new CategorySpec(
@@ -300,7 +300,21 @@ public final class SyntheticCatalogGenerator {
             "apple macbook",
             "double door fridge",
             "front load washing machine",
-            "split air conditioner"
+            "split air conditioner",
+            "microsoft surface laptop",
+            "microsoft surface pro",
+            "microsoft xbox controller",
+            "microsoft wireless mouse",
+            "microsoft ergonomic keyboard",
+            "samsung galaxy s25",
+            "samsung double door fridge",
+            "samsung front load washer",
+            "samsung 4k smart tv",
+            "milk amul full cream",
+            "milk motherdairy toned",
+            "milk nestle slim",
+            "milk countrydelight organic",
+            "milk nandini pure"
     };
 
     private SyntheticCatalogGenerator() {
@@ -393,7 +407,35 @@ public final class SyntheticCatalogGenerator {
             addTerm(uniqueTermsByNormalized, rawTermCounter, nextTermId, phrase, matchedPid, TermType.PHRASE);
         }
 
-        // 3. Round-robin crisp 2-word "Brand + Item" across ALL 28 categories so every category is evenly populated
+        // 3a. Item-first multi-brand variants across ALL 28 categories (e.g., "milk Amul", "milk MotherDairy",
+        //     "milk Nestle", "fridge LG", "fridge Samsung", "conditioner Dove", "shoes Nike") so searching ANY
+        //     common product word returns multiple relevant multi-brand recommendations!
+        int maxItemBrandSlots = 0;
+        for (CategorySpec spec : CATEGORY_SPECS) {
+            int brandsPerItem = Math.min(8, spec.brands.length);
+            maxItemBrandSlots = Math.max(maxItemBrandSlots, spec.singleWordItems.length * brandsPerItem);
+        }
+        for (int slot = 0; slot < maxItemBrandSlots && uniqueTermsByNormalized.size() < targetUniqueTerms; slot++) {
+            for (CategorySpec spec : CATEGORY_SPECS) {
+                if (uniqueTermsByNormalized.size() >= targetUniqueTerms) {
+                    break;
+                }
+                int brandsPerItem = Math.min(8, spec.brands.length);
+                int totalSlots = spec.singleWordItems.length * brandsPerItem;
+                if (slot >= totalSlots) {
+                    continue;
+                }
+                int itemIdx = slot % spec.singleWordItems.length;
+                int brandIdx = (slot / spec.singleWordItems.length) % brandsPerItem;
+                String item = spec.singleWordItems[itemIdx];
+                String brand = spec.brands[(brandIdx + itemIdx) % spec.brands.length];
+                List<Product> catProducts = productsByCat.get(spec.categoryName);
+                int pid = findBrandProduct(catProducts, brand, slot);
+                addTerm(uniqueTermsByNormalized, rawTermCounter, nextTermId, item + " " + brand, pid, TermType.PRODUCT);
+            }
+        }
+
+        // 3b. Round-robin crisp 2-word "Brand + Item" across ALL 28 categories so every category is evenly populated
         int maxBrandItemSlots = 0;
         for (CategorySpec spec : CATEGORY_SPECS) {
             maxBrandItemSlots = Math.max(maxBrandItemSlots, spec.brands.length * spec.singleWordItems.length);
@@ -550,11 +592,14 @@ public final class SyntheticCatalogGenerator {
         String norm = TextNormalizer.normalize(phrase);
         String targetCategory = null;
         if (norm.contains("headphone") || norm.contains("earbud") || norm.contains("wh-1000xm5")) targetCategory = "Audio";
-        else if (norm.contains("laptop") || norm.contains("macbook")) targetCategory = "Laptops";
-        else if (norm.contains("smartphone") || norm.contains("phone")) targetCategory = "Smartphones";
+        else if (norm.contains("xbox")) targetCategory = "Gaming";
+        else if (norm.contains("laptop") || norm.contains("macbook") || norm.contains("surface")) targetCategory = "Laptops";
+        else if (norm.contains("milk")) targetCategory = "Groceries";
+        else if (norm.contains("tv")) targetCategory = "Televisions";
+        else if (norm.contains("smartphone") || norm.contains("phone") || norm.contains("galaxy")) targetCategory = "Smartphones";
         else if (norm.contains("hair") || norm.contains("shampoo") || norm.contains("conditioner")) targetCategory = "Hair Care";
         else if (norm.contains("skin") || norm.contains("sunscreen") || norm.contains("vitamin c")) targetCategory = "Skin Care";
-        else if (norm.contains("air fryer") || norm.contains("fridge") || norm.contains("washing") || norm.contains("air conditioner")) targetCategory = "Home Appliances";
+        else if (norm.contains("air fryer") || norm.contains("fridge") || norm.contains("washing") || norm.contains("washer") || norm.contains("air conditioner")) targetCategory = "Home Appliances";
         else if (norm.contains("smartwatch") || norm.contains("watch")) targetCategory = "Wearables";
         else if (norm.contains("mouse") || norm.contains("keyboard") || norm.contains("ssd")) targetCategory = "Accessories";
 

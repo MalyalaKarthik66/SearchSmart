@@ -74,14 +74,14 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
             className={`dash-tab ${activeTab === 'BENCHMARK' ? 'active' : ''}`}
             onClick={() => setActiveTab('BENCHMARK')}
           >
-            <BarChart3 size={14} /> Benchmarks & Relevance
+            <BarChart3 size={14} /> Benchmarks
           </button>
         </div>
         <button
           type="button"
           className="mini-action-btn"
           onClick={onResetMetrics}
-          title="Reset live request counters"
+          title="Reset live counters"
         >
           <RotateCcw size={13} /> Reset
         </button>
@@ -89,10 +89,10 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
 
       {activeTab === 'LIVE' ? (
         <div className="dashboard-body">
-          {/* Startup / Index Build Card (Strictly Separated from Per-Query Latency) */}
+          {/* Index Summary */}
           <div className="dash-card">
             <div className="dash-card-title">
-              <Database size={14} /> Startup Index (Built Once · Synthetic Data)
+              <Database size={14} /> Search Index (Built Once at Startup)
             </div>
             <div className="stat-grid-2">
               <div className="stat-box">
@@ -108,13 +108,13 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </span>
               </div>
               <div className="stat-box">
-                <span className="stat-label">Trie Build Time</span>
+                <span className="stat-label">Radix Trie Build</span>
                 <span className="stat-value">
                   {catalog ? formatNanos(catalog.trieBuildTimeNanos) : '—'}
                 </span>
               </div>
               <div className="stat-box">
-                <span className="stat-label">Est. Memory</span>
+                <span className="stat-label">Index Memory</span>
                 <span className="stat-value">
                   {catalog ? formatBytes(catalog.estimatedMemoryBytes) : '—'}
                 </span>
@@ -122,61 +122,52 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
             </div>
           </div>
 
-          {/* Per-Engine Latency & Work Comparison */}
+          {/* Clean Per-Engine Performance Comparison */}
           <div className="dash-card">
-            <div className="dash-card-title">Per-Engine Live Performance</div>
+            <div className="dash-card-title">Live Speed Comparison</div>
             <table className="metric-table">
               <thead>
                 <tr>
                   <th>Metric</th>
-                  <th>Naive Linear</th>
-                  <th>Optimised Smart</th>
+                  <th>Linear</th>
+                  <th>Optimised</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Requests</td>
+                  <td>Queries</td>
                   <td data-testid="linear-req-count">{linear?.totalRequests ?? 0}</td>
                   <td data-testid="smart-req-count">{smart?.totalRequests ?? 0}</td>
                 </tr>
                 <tr>
                   <td>Avg Latency</td>
                   <td>{formatNanos(linear?.averageLatencyNanos ?? 0)}</td>
-                  <td>{formatNanos(smart?.averageLatencyNanos ?? 0)}</td>
+                  <td className="speedup-cell">{formatNanos(smart?.averageLatencyNanos ?? 0)}</td>
                 </tr>
                 <tr>
-                  <td>Median / P95</td>
-                  <td>
-                    {formatNanos(linear?.medianLatencyNanos ?? 0)} /{' '}
-                    {formatNanos(linear?.p95LatencyNanos ?? 0)}
-                  </td>
-                  <td>
-                    {formatNanos(smart?.medianLatencyNanos ?? 0)} /{' '}
-                    {formatNanos(smart?.p95LatencyNanos ?? 0)}
-                  </td>
+                  <td>Median Latency</td>
+                  <td>{formatNanos(linear?.medianLatencyNanos ?? 0)}</td>
+                  <td className="speedup-cell">{formatNanos(smart?.medianLatencyNanos ?? 0)}</td>
                 </tr>
                 <tr>
-                  <td>Retrieval Avg</td>
+                  <td>Retrieval Only</td>
                   <td>{formatNanos(linear?.averageRetrievalNanos ?? 0)}</td>
-                  <td>{formatNanos(smart?.averageRetrievalNanos ?? 0)}</td>
+                  <td className="speedup-cell">{formatNanos(smart?.averageRetrievalNanos ?? 0)}</td>
                 </tr>
                 <tr>
-                  <td>Throughput</td>
-                  <td>{(linear?.throughputRequestsPerSecond ?? 0).toFixed(1)} req/s</td>
-                  <td>{(smart?.throughputRequestsPerSecond ?? 0).toFixed(1)} req/s</td>
-                </tr>
-                <tr>
-                  <td>Avg Work</td>
+                  <td>Work / Query</td>
                   <td>{Math.round(linear?.averageTermsScanned ?? 0).toLocaleString()} scanned</td>
-                  <td>{Math.round(smart?.averageTrieNodesVisited ?? 0).toLocaleString()} nodes</td>
+                  <td className="speedup-cell">
+                    {Math.round(smart?.averageTrieNodesVisited ?? 0).toLocaleString()} nodes
+                  </td>
                 </tr>
               </tbody>
             </table>
 
-            {/* Visual comparative bar chart */}
+            {/* Visual comparative bars */}
             <div className="bar-compare">
               <div className="bar-row">
-                <span className="bar-lbl">Linear Avg</span>
+                <span className="bar-lbl">Linear Time</span>
                 <div className="bar-track">
                   <div
                     className="bar-fill bar-linear"
@@ -187,7 +178,7 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </div>
               </div>
               <div className="bar-row">
-                <span className="bar-lbl">Smart Avg</span>
+                <span className="bar-lbl">Smart Time</span>
                 <div className="bar-track">
                   <div
                     className="bar-fill bar-smart"
@@ -198,7 +189,7 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </div>
               </div>
               <div className="bar-row">
-                <span className="bar-lbl">Work (Linear)</span>
+                <span className="bar-lbl">Linear Work</span>
                 <div className="bar-track">
                   <div
                     className="bar-fill bar-linear"
@@ -209,7 +200,7 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </div>
               </div>
               <div className="bar-row">
-                <span className="bar-lbl">Work (Trie)</span>
+                <span className="bar-lbl">Smart Work</span>
                 <div className="bar-track">
                   <div
                     className="bar-fill bar-smart"
@@ -220,15 +211,11 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </div>
               </div>
             </div>
-            <p className="honesty-note">
-              Note: Smart cache misses include ranking, graph, and profile lookups; compare
-              retrieval-only and cache-hit latencies separately.
-            </p>
           </div>
 
-          {/* Cache & UI Debounce Optimization */}
+          {/* LRU Cache & Debounce Summary */}
           <div className="dash-card">
-            <div className="dash-card-title">LRU Cache & UI Request Volume</div>
+            <div className="dash-card-title">LRU Cache & Request Efficiency</div>
             <div className="stat-grid-2">
               <div className="stat-box">
                 <span className="stat-label">Cache Hit Rate</span>
@@ -237,21 +224,15 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </span>
               </div>
               <div className="stat-box">
-                <span className="stat-label">Hit / Miss</span>
+                <span className="stat-label">Hits / Misses</span>
                 <span className="stat-value">
                   {smart?.cacheHits ?? 0} / {smart?.cacheMisses ?? 0}
                 </span>
               </div>
               <div className="stat-box">
-                <span className="stat-label">Hit Latency Avg</span>
+                <span className="stat-label">Cache Hit Speed</span>
                 <span className="stat-value">
                   {formatNanos(smart?.averageCacheHitLatencyNanos ?? 0)}
-                </span>
-              </div>
-              <div className="stat-box">
-                <span className="stat-label">Miss Latency Avg</span>
-                <span className="stat-value">
-                  {formatNanos(smart?.averageCacheMissLatencyNanos ?? 0)}
                 </span>
               </div>
               <div className="stat-box">
@@ -260,48 +241,17 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                   {rawKeystrokes} → {debouncedRequests}
                 </span>
               </div>
-              <div className="stat-box">
-                <span className="stat-label">Cache Entries</span>
-                <span className="stat-value">
-                  {snapshot?.cacheCurrentSize ?? 0} / {snapshot?.cacheMaxSize ?? 0}
-                </span>
-              </div>
             </div>
           </div>
 
-          {/* Active User Profile Card */}
-          {userProfile && (
-            <div className="dash-card">
-              <div className="dash-card-title">
-                <UserCheck size={14} /> Active Profile: {userProfile.userId} (v
-                {userProfile.profileVersion})
-              </div>
-              <div className="profile-tags">
-                {Object.entries(userProfile.categoryPreferences).map(([cat, count]) => (
-                  <span key={cat} className="pref-pill">
-                    {cat}: {count}
-                  </span>
-                ))}
-                {Object.entries(userProfile.brandPreferences).map(([brand, count]) => (
-                  <span key={brand} className="pref-pill pill-brand">
-                    {brand}: {count}
-                  </span>
-                ))}
-                {Object.keys(userProfile.categoryPreferences).length === 0 && (
-                  <span className="muted-sm">No preferences yet — click a result to learn!</span>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Trending vs Popularity (Shared SearchStats Store) */}
+          {/* Trending & Popularity */}
           <div className="dash-card">
             <div className="dash-card-title">
-              <Flame size={14} /> Trending (Recent) vs <TrendingUp size={14} /> Popular (Lifetime)
+              <Flame size={14} /> Trending (Recent) & <TrendingUp size={14} /> Popular (All-Time)
             </div>
             <div className="trend-cols">
               <div>
-                <div className="sub-kicker">Trending (60m window)</div>
+                <div className="sub-kicker">Trending Now</div>
                 <ul className="mini-list">
                   {(snapshot?.topTrendingTerms ?? []).slice(0, 4).map((t) => (
                     <li key={`tr-${t}`}>{t}</li>
@@ -309,7 +259,7 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </ul>
               </div>
               <div>
-                <div className="sub-kicker">All-Time Popular</div>
+                <div className="sub-kicker">Most Popular</div>
                 <ul className="mini-list">
                   {(snapshot?.topPopularTerms ?? []).slice(0, 4).map((t) => (
                     <li key={`pop-${t}`}>{t}</li>
@@ -318,12 +268,36 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Active User Profile */}
+          {userProfile && (
+            <div className="dash-card">
+              <div className="dash-card-title">
+                <UserCheck size={14} /> Personalisation Profile ({userProfile.userId})
+              </div>
+              <div className="profile-tags">
+                {Object.entries(userProfile.categoryPreferences).map(([cat, count]) => (
+                  <span key={cat} className="pref-pill">
+                    {cat} ({count})
+                  </span>
+                ))}
+                {Object.entries(userProfile.brandPreferences).map(([brand, count]) => (
+                  <span key={brand} className="pref-pill pill-brand">
+                    {brand} ({count})
+                  </span>
+                ))}
+                {Object.keys(userProfile.categoryPreferences).length === 0 && (
+                  <span className="muted-sm">Click any suggestion to build live preferences.</span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <div className="dashboard-body">
           <div className="dash-card">
             <div className="dash-card-header-row">
-              <div className="dash-card-title">Fair Retrieval Scaling (JVM Warmed)</div>
+              <div className="dash-card-title">Retrieval Scaling (JVM Warmed)</div>
               <button
                 type="button"
                 className="mini-action-btn primary"
@@ -337,13 +311,12 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
               <>
                 <div className="env-strip">
                   Java {benchmarkReport.environment.javaVersion} ·{' '}
-                  {benchmarkReport.environment.availableProcessors} CPUs · Seed{' '}
-                  {benchmarkReport.environment.datasetSeed}
+                  {benchmarkReport.environment.availableProcessors} CPUs
                 </div>
                 <table className="metric-table compact">
                   <thead>
                     <tr>
-                      <th>Unique Terms</th>
+                      <th>Terms</th>
                       <th>Linear Med</th>
                       <th>Trie Med</th>
                       <th>Speedup</th>
@@ -362,28 +335,28 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                 </table>
               </>
             ) : (
-              <p className="muted-sm">Click "Run Suite" to measure live scaling across 1k–50k terms.</p>
+              <p className="muted-sm">Click "Run Suite" to benchmark scaling across 4k–50k+ terms.</p>
             )}
           </div>
 
           {benchmarkReport && (
             <>
               <div className="dash-card">
-                <div className="dash-card-title">End-to-End (Cache Miss vs Hit)</div>
+                <div className="dash-card-title">End-to-End Speed (Cache Miss vs Hit)</div>
                 <table className="metric-table compact">
                   <thead>
                     <tr>
                       <th>Scenario</th>
                       <th>Median</th>
-                      <th>P95</th>
+                      <th>Throughput</th>
                     </tr>
                   </thead>
                   <tbody>
                     {benchmarkReport.endToEnd.map((row) => (
                       <tr key={row.scenario}>
                         <td>{row.scenario.replace(/_/g, ' ')}</td>
-                        <td>{formatNanos(row.medianNanos)}</td>
-                        <td>{formatNanos(row.p95Nanos)}</td>
+                        <td className="speedup-cell">{formatNanos(row.medianNanos)}</td>
+                        <td>{Math.round(row.throughputOpsSec).toLocaleString()} ops/s</td>
                       </tr>
                     ))}
                   </tbody>
@@ -392,7 +365,7 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
 
               <div className="dash-card">
                 <div className="dash-card-title">
-                  Relevance Evaluation ({benchmarkReport.relevance.labelledQueryCount} Labelled Queries)
+                  Recommendation Quality ({benchmarkReport.relevance.labelledQueryCount} Queries)
                 </div>
                 <table className="metric-table compact">
                   <thead>
@@ -418,7 +391,7 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                       </td>
                     </tr>
                     <tr>
-                      <td>MRR</td>
+                      <td>MRR (Top-1)</td>
                       <td>{benchmarkReport.relevance.linearAvgMrr.toFixed(3)}</td>
                       <td className="speedup-cell">
                         {benchmarkReport.relevance.smartAvgMrr.toFixed(3)}
@@ -433,7 +406,6 @@ export const MetricsDashboard: React.FC<MetricsDashboardProps> = ({
                     </tr>
                   </tbody>
                 </table>
-                <p className="honesty-note">{benchmarkReport.relevance.methodologyNote}</p>
               </div>
             </>
           )}

@@ -17,7 +17,7 @@ management:
 searchsmart:
   dataset:
     seed: 20260412
-    target-unique-terms: 50000
+    target-unique-terms: 100000
     export-snapshot-on-startup: false
   search:
     default-limit: 8

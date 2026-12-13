@@ -24,9 +24,10 @@ public final class TrieNode {
     private Map<Character, TrieNode> rareChildren;
     private List<Integer> terminalTermIds;
 
-    // Precomputed once at startup for O(P + K) bounded retrieval
+    // Precomputed once at startup for zero-allocation O(P + K) bounded retrieval
     private int subtreeTermCount;
     private int[] topTermIds = EMPTY_INT_ARRAY;
+    private List<Integer> topTermIdList = List.of();
 
     private static final int[] EMPTY_INT_ARRAY = new int[0];
 
@@ -110,8 +111,21 @@ public final class TrieNode {
         return topTermIds;
     }
 
+    public List<Integer> getTopTermIdList() {
+        return topTermIdList;
+    }
+
     void setTopTermIds(int[] topTermIds) {
         this.topTermIds = topTermIds;
+        if (topTermIds == null || topTermIds.length == 0) {
+            this.topTermIdList = List.of();
+        } else {
+            Integer[] boxed = new Integer[topTermIds.length];
+            for (int i = 0; i < topTermIds.length; i++) {
+                boxed[i] = topTermIds[i];
+            }
+            this.topTermIdList = List.of(boxed);
+        }
     }
 
     void collectDirectChildren(List<TrieNode> out) {

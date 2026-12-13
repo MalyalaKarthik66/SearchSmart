@@ -5,10 +5,10 @@
   "linearAvgRecallAt5" : 0.573,
   "linearAvgMrr" : 0.688,
   "linearAvgNdcgAt5" : 0.658,
-  "smartAvgPrecisionAt5" : 0.625,
-  "smartAvgRecallAt5" : 0.844,
+  "smartAvgPrecisionAt5" : 0.65,
+  "smartAvgRecallAt5" : 0.885,
   "smartAvgMrr" : 1.0,
-  "smartAvgNdcgAt5" : 0.855,
+  "smartAvgNdcgAt5" : 0.896,
   "perQuery" : [ {
     "query" : "wireless h",
     "userId" : "demo-audio-lover",
@@ -20,7 +20,7 @@
     "smartPrecisionAt5" : 0.6,
     "smartRecallAt5" : 1.0,
     "smartMrr" : 1.0,
-    "smartNdcgAt5" : 0.967
+    "smartNdcgAt5" : 1.0
   }, {
     "query" : "best laptop",
     "userId" : "demo-laptop-pro",
@@ -53,10 +53,10 @@
     "linearRecallAt5" : 0.333,
     "linearMrr" : 0.5,
     "linearNdcgAt5" : 0.296,
-    "smartPrecisionAt5" : 0.2,
-    "smartRecallAt5" : 0.333,
+    "smartPrecisionAt5" : 0.4,
+    "smartRecallAt5" : 0.667,
     "smartMrr" : 1.0,
-    "smartNdcgAt5" : 0.469
+    "smartNdcgAt5" : 0.765
   }, {
     "query" : "hair",
     "userId" : "demo-skincare-fan",

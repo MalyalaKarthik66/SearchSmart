@@ -267,7 +267,7 @@ export const App: React.FC = () => {
   const handleRunBenchmark = async () => {
     setBenchmarkRunning(true);
     try {
-      const report = await searchApi.runBenchmarks(false);
+      const report = await searchApi.runBenchmarks(true);
       setBenchmarkReport(report);
     } catch {
       // Ignore

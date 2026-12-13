@@ -27,7 +27,7 @@ public class BenchmarkController {
 
     @PostMapping("/run")
     public BenchmarkRunner.FullBenchmarkReport runBenchmarks(
-            @RequestParam(defaultValue = "false") boolean include100k
+            @RequestParam(defaultValue = "true") boolean include100k
     ) {
         int[] sizes = include100k
                 ? new int[]{1000, 5000, 10000, 25000, 50000, 100000}

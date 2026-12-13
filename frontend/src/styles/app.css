@@ -587,6 +587,28 @@ body {
   color: var(--accent-linear);
 }
 
+.badge-typo {
+  background: var(--accent-typo-soft);
+  color: var(--accent-typo);
+}
+
+.corrected-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent-typo-soft);
+  color: var(--accent-typo);
+  border: 1px solid #ddd6fe;
+}
+
+.score-label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
 .candidate-list {
   list-style: none;
   margin: 0;

@@ -293,13 +293,8 @@ public final class TrieIndex {
         if (!topKPrecomputed) {
             return collectFromNode(prefixNode, initialNodesVisited);
         }
-        int[] top = prefixNode.getTopTermIds();
-        List<Integer> list = new ArrayList<>(top.length);
-        for (int i = 0; i < top.length; i++) {
-            list.add(top[i]);
-        }
         return new PrefixRetrievalResult(
-                list,
+                prefixNode.getTopTermIdList(),
                 prefixNode.getSubtreeTermCount(),
                 Math.max(1, initialNodesVisited),
                 prefixNode
