@@ -42,20 +42,17 @@ public class RankingService {
 
     private final SearchDataStore dataStore;
     private final ActivityStatsService activityStatsService;
-    private final UserProfileService userProfileService;
     private final RelationshipGraphService relationshipGraphService;
     private final SearchSmartProperties properties;
 
     public RankingService(
             SearchDataStore dataStore,
             ActivityStatsService activityStatsService,
-            UserProfileService userProfileService,
             RelationshipGraphService relationshipGraphService,
             SearchSmartProperties properties
     ) {
         this.dataStore = dataStore;
         this.activityStatsService = activityStatsService;
-        this.userProfileService = userProfileService;
         this.relationshipGraphService = relationshipGraphService;
         this.properties = properties;
     }
