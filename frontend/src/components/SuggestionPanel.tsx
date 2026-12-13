@@ -72,71 +72,7 @@ export const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
         <span>{response.rankingNote}</span>
       </div>
 
-      {/* Section 1: Intent-aware Dynamic Parameter Completions */}
-      {isSmart && response.detectedIntent && (hasStrictParams || hasFlexParams) && (
-        <section className="result-section param-section" aria-label="Dynamic Budget Completions">
-          <div className="section-header">
-            <Sliders size={14} />
-            <h4>
-              Smart Budget Suggestions: {response.detectedIntent.category} ·{' '}
-              {response.detectedIntent.operator} "{response.detectedIntent.numericPrefix}"
-            </h4>
-          </div>
-
-          {hasStrictParams && (
-            <div className="param-group" data-testid="strict-param-group">
-              <div className="param-group-label">Matching Budget Options</div>
-              <div className="param-chips">
-                {response.parameterSuggestions.map((p) => (
-                  <button
-                    key={`strict-${p.numericValueInr}`}
-                    type="button"
-                    className="param-chip param-chip-strict"
-                    onClick={() => onSelectParameter(p, response.detectedIntent!.category)}
-                    title={p.reason}
-                  >
-                    <span className="param-chip-main">{p.completedQuery}</span>
-                    <span className="param-chip-sub">
-                      {p.displayValue} ·{' '}
-                      {p.inventoryConfirmed ? (
-                        <span className="inv-ok">
-                          <CheckCircle2 size={11} /> {p.matchingProductCount} in stock
-                        </span>
-                      ) : (
-                        <span className="inv-none">No catalogue items</span>
-                      )}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {hasFlexParams && (
-            <div className="param-group" data-testid="flexible-param-group">
-              <div className="param-group-label">Nearby Budget Alternatives</div>
-              <div className="param-chips">
-                {response.flexibleParameterSuggestions.map((p) => (
-                  <button
-                    key={`flex-${p.numericValueInr}`}
-                    type="button"
-                    className="param-chip param-chip-flex"
-                    onClick={() => onSelectParameter(p, response.detectedIntent!.category)}
-                    title={p.reason}
-                  >
-                    <span className="param-chip-main">{p.completedQuery}</span>
-                    <span className="param-chip-sub">
-                      {p.displayValue} · {p.matchingProductCount} items
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Section 2: Main Recommendations (Exact-Prefix OR Inline Auto-Corrected for Smart) */}
+      {/* Section 1: Main Recommendations (aligned side-by-side with Naive Linear!) */}
       {dropdownOpen && (
         <section className="result-section" aria-label="Recommendations">
           <div className="section-header">
@@ -207,6 +143,70 @@ export const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
           ) : (
             <div className="no-exact-box">
               No matching products found for <code>"{response.normalizedQuery}"</code>.
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Section 2: Intent-aware Dynamic Budget Suggestions (below Recommendations) */}
+      {isSmart && response.detectedIntent && (hasStrictParams || hasFlexParams) && (
+        <section className="result-section param-section" aria-label="Dynamic Budget Completions">
+          <div className="section-header">
+            <Sliders size={14} />
+            <h4>
+              Smart Budget Suggestions: {response.detectedIntent.category} ·{' '}
+              {response.detectedIntent.operator} "{response.detectedIntent.numericPrefix}"
+            </h4>
+          </div>
+
+          {hasStrictParams && (
+            <div className="param-group" data-testid="strict-param-group">
+              <div className="param-group-label">Matching Budget Options</div>
+              <div className="param-chips">
+                {response.parameterSuggestions.map((p) => (
+                  <button
+                    key={`strict-${p.numericValueInr}`}
+                    type="button"
+                    className="param-chip param-chip-strict"
+                    onClick={() => onSelectParameter(p, response.detectedIntent!.category)}
+                    title={p.reason}
+                  >
+                    <span className="param-chip-main">{p.completedQuery}</span>
+                    <span className="param-chip-sub">
+                      {p.displayValue} ·{' '}
+                      {p.inventoryConfirmed ? (
+                        <span className="inv-ok">
+                          <CheckCircle2 size={11} /> {p.matchingProductCount} in stock
+                        </span>
+                      ) : (
+                        <span className="inv-none">No catalogue items</span>
+                      )}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {hasFlexParams && (
+            <div className="param-group" data-testid="flexible-param-group">
+              <div className="param-group-label">Nearby Budget Alternatives</div>
+              <div className="param-chips">
+                {response.flexibleParameterSuggestions.map((p) => (
+                  <button
+                    key={`flex-${p.numericValueInr}`}
+                    type="button"
+                    className="param-chip param-chip-flex"
+                    onClick={() => onSelectParameter(p, response.detectedIntent!.category)}
+                    title={p.reason}
+                  >
+                    <span className="param-chip-main">{p.completedQuery}</span>
+                    <span className="param-chip-sub">
+                      {p.displayValue} · {p.matchingProductCount} items
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </section>
